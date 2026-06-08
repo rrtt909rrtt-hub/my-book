@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1118" />
+  <title>لعنة الخروج المبكر - Flipbook</title>
+  <style>
+    :root {
+      --bg: #0d1118;
+      --paper: #fff8ea;
+      --ink: #201b15;
+      --muted: #776b5d;
+      --gold: #cda04d;
+      --line: rgba(205,160,77,.28);
+      --green: #17785f;
+      --red: #9b3a31;
+      --panel: #11151d;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; direction: ltr; background: radial-gradient(circle at top, #1b2430, #0b0e13 58%, #050609); color: var(--ink); }
+    body { font-family: Dubai, Tahoma, Arial, sans-serif; overflow: hidden; }
+    button { font-family: inherit; border: 0; cursor: pointer; }
+    .shell { width: 100vw; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+    .topbar { direction: rtl; display: flex; align-items: center; gap: .65rem; padding: .72rem .9rem; color: #fff8e8; background: rgba(9,12,18,.88); border-bottom: 1px solid var(--line); }
+    .brand { flex: 1; min-width: 0; text-align: right; }
+    .brand strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 1rem; }
+    .brand span { display: block; color: #d8c59d; font-size: .78rem; margin-top: .1rem; }
+    .top-btn, .nav-btn { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 42px; border-radius: 12px; border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.07); color: #fff8e8; padding: 0 .85rem; font-weight: 800; }
+    .stage { min-height: 0; display: grid; grid-template-columns: minmax(190px, 250px) minmax(0, 1fr); gap: 1rem; padding: 1rem; }
+    .toc-panel { direction: rtl; min-height: 0; overflow: auto; background: rgba(17,21,29,.76); border: 1px solid var(--line); color: #fff8e8; border-radius: 14px; padding: .85rem; }
+    .toc-panel h2 { margin: .2rem 0 .75rem; color: var(--gold); font-size: 1.08rem; }
+    .toc-list { display: grid; gap: .42rem; }
+    .toc-item { text-align: right; padding: .7rem .75rem; border-radius: 10px; background: rgba(255,255,255,.06); color: #fff8e8; border: 1px solid rgba(255,255,255,.09); font-weight: 800; line-height: 1.55; }
+    .toc-item.active { border-color: rgba(205,160,77,.7); background: rgba(205,160,77,.16); color: #ffe2a0; }
+    .book-area { min-width: 0; min-height: 0; display: grid; place-items: center; overflow: hidden; perspective: 1800px; }
+    #flipbook { direction: ltr; margin: auto; filter: drop-shadow(0 24px 46px rgba(0,0,0,.42)); }
+    .book-page { direction: rtl; background: var(--paper); color: var(--ink); overflow: hidden; border: 1px solid rgba(88,61,28,.15); }
+    .book-page.hard { background: #07090f; color: #fff8e8; }
+    .book-page.blank-page { background: linear-gradient(90deg, #efe1c2, #fff8e8 18%, #f8edcf); }
+    .page-scroll { height: 100%; overflow: auto; -webkit-overflow-scrolling: touch; padding: clamp(1rem, 3vw, 2.2rem); scrollbar-width: none; }
+    .page-scroll::-webkit-scrollbar { width: 0; height: 0; }
+    .cover-page .page-scroll { padding: 0; overflow: hidden; position: relative; }
+    .cover-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .cover-mark { position: absolute; right: 1rem; bottom: .9rem; color: #fff8e8; text-align: right; text-shadow: 0 3px 18px rgba(0,0,0,.72); padding: .38rem .58rem; border-radius: 999px; background: rgba(5,7,12,.48); border: 1px solid rgba(205,160,77,.36); }
+    .cover-mark .author { font-weight: 900; font-size: .9rem; color: #ffe2a0; }
+    .kicker { color: var(--gold); font-size: .88rem; font-weight: 900; margin-bottom: .25rem; }
+    h1 { margin: 0 0 .85rem; color: var(--panel); font-size: clamp(1.7rem, 5vw, 3rem); line-height: 1.18; }
+    h2 { margin: .2rem 0 .8rem; color: var(--gold); font-size: clamp(1.2rem, 3.2vw, 1.65rem); line-height: 1.35; }
+    p { margin: 0 0 .95rem; font-size: clamp(1.05rem, 2.3vw, 1.22rem); line-height: 1.9; }
+    .beat { font-weight: 900; font-size: clamp(1.16rem, 2.6vw, 1.38rem); line-height: 1.7; }
+    .quote, .callout { margin: 1rem 0; padding: .9rem 1rem; border-radius: 14px; border: 1px solid rgba(205,160,77,.42); background: linear-gradient(135deg, #11151d, #202633); color: #fff8e8; box-shadow: 0 12px 28px rgba(23,18,9,.14); }
+    .quote { text-align: center; color: #ffe2a0; font-weight: 900; }
+    .quote p, .callout p { color: inherit; margin: 0; }
+    .visual { display: block; width: 100%; max-height: 48%; object-fit: cover; border-radius: 12px; margin: 0 0 1rem; box-shadow: 0 14px 30px rgba(17,21,29,.2); }
+    .chapter-no { color: var(--gold); font-weight: 900; margin-bottom: .55rem; }
+    .fallback-note { display: none; color: #ffe2a0; text-align: center; padding: .6rem 1rem; }
+    .fallback .fallback-note { display: block; }
+    .fallback #flipbook { direction: rtl; width: min(100%, 760px) !important; height: auto !important; display: grid; gap: 1rem; overflow: auto; filter: none; }
+    .fallback .book-page { min-height: 78dvh; box-shadow: 0 18px 45px rgba(0,0,0,.35); border-radius: 12px; }
+    .controls { direction: ltr; display: grid; grid-template-columns: auto minmax(110px, 1fr) auto; align-items: center; gap: .75rem; padding: .65rem .9rem .85rem; background: rgba(9,12,18,.9); color: #fff8e8; border-top: 1px solid var(--line); }
+    .nav-btn { min-width: 104px; background: linear-gradient(135deg, rgba(205,160,77,.22), rgba(255,255,255,.07)); }
+    .progress-wrap { height: 8px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.12); }
+    .progress { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--red), var(--gold), var(--green)); }
+    .counter { text-align: center; color: #d9c89e; font-size: .86rem; margin-top: .32rem; }
+    .drawer-shade { display: none; }
+    @media (max-width: 759px) {
+      body { overflow: hidden; }
+      .shell { width: min(100vw, 390px); margin: 0; }
+      .topbar { padding-inline: .7rem; }
+      .stage { grid-template-columns: 1fr; padding: .75rem; }
+      .toc-panel { position: fixed; z-index: 30; inset: 0 auto 0 0; width: min(86vw, 330px); transform: translateX(-104%); transition: transform .22s ease; border-radius: 0; border-block: 0; }
+      .toc-panel.open { transform: translateX(0); }
+      .drawer-shade { position: fixed; inset: 0; z-index: 25; background: rgba(0,0,0,.55); }
+      .drawer-shade.open { display: block; }
+      .controls { grid-template-columns: 1fr 1fr; gap: .55rem; }
+      .controls .meter { grid-column: 1 / -1; grid-row: 1; }
+      .nav-btn { min-width: 0; grid-row: 2; }
+      p { font-size: 1.08rem; line-height: 1.85; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <button class="top-btn" id="tocBtn" type="button">☰ الفهرس</button>
+    <div class="brand"><strong>لعنة الخروج المبكر</strong><span>تأليف: فهد العجمي · Flipbook RTL</span></div>
+  </header>
+  <main class="stage">
+    <div class="drawer-shade" id="drawerShade"></div>
+    <aside class="toc-panel" id="tocPanel">
+      <h2>الفهرس</h2>
+      <div class="toc-list" id="tocList"></div>
+    </aside>
+    <section class="book-area">
+      <div class="fallback-note">تعذر تحميل مكتبة التقليب. ستظهر الصفحات بنمط قراءة عادي.</div>
+      <div id="flipbook" aria-label="لعنة الخروج المبكر"></div>
+    </section>
+  </main>
+  <footer class="controls">
+    <button class="nav-btn" id="prevBtn" type="button">‹ السابق</button>
+    <div class="meter">
+      <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+      <div class="counter" id="counter">صفحة 1</div>
+    </div>
+    <button class="nav-btn" id="nextBtn" type="button">التالي ›</button>
+  </footer>
+</div>
+<script src="assets/vendor/jquery.min.js"></script>
+<script src="assets/vendor/turn.js"></script>
+<script id="book-data" type="application/json">{"pages": [{"kind": "cover", "title": "لعنة الخروج المبكر", "subtitle": "المشكلة مو في دخولك. المشكلة في خروجك.", "author": "فهد العجمي", "cover": "assets/cover.png"}, {"kind": "intro", "title": "قبل أن تبدأ", "items": [{"type": "p", "text": "قبل أن تبحث عن استراتيجية جديدة، اسأل نفسك: هل المشكلة في السوق… أم في اللحظة التي تضغط فيها زر الإغلاق؟"}, {"type": "p", "text": "هذا الكتاب لا يعدك بربح سريع، ولا يبيعك وصفة سحرية. هو مواجهة مباشرة مع أكثر لحظة تكلف المتداول كثيراً: لحظة الخروج قبل أن تكتمل الفكرة."}, {"type": "p", "text": "اقرأه كأنك تقلب صفحات مفكرة تداول صريحة: كل صفحة تضع مرآة أمام علاقتك بالربح، الخسارة، والانضباط."}], "author": "فهد العجمي"}, {"kind": "toc", "title": "الفهرس", "items": [{"type": "toc", "title": "لعنة الخروج المبكر"}, {"type": "toc", "title": "عندما تصبح الخسارة شخصية"}, {"type": "toc", "title": "الصفقة اللي تبي تغيّر حياتك"}, {"type": "toc", "title": "التداول تحت الضغط المالي"}, {"type": "toc", "title": "إدمان البحث عن الاستراتيجية السحرية"}, {"type": "toc", "title": "لماذا ينجح المبتدئ أحياناً ويفشل المحترف؟"}, {"type": "toc", "title": "الحقيقة التي لا يريد أحد سماعها"}, {"type": "toc", "title": "الطريق إلى الربحية"}, {"type": "toc", "title": "رسالة إلى المتداول"}]}, {"kind": "chapter", "title": "لعنة الخروج المبكر", "chapter": 1, "items": []}, {"kind": "content", "title": "لعنة الخروج المبكر", "chapter": 1, "items": [{"type": "p", "text": "إذا سألت أغلب المتداولين ليش خسرانين، بيقولك الاستراتيجية سيئة، السوق متلاعب، الأخبار خربت الصفقة، أو صانع السوق اصطاد الوقف"}, {"type": "p", "text": "لكن بعد سنوات من التداول اكتشفت شيء مختلف"}, {"type": "p", "text": "أحياناً المشكلة مو في دخولك"}, {"type": "p", "text": "المشكلة في خروجك"}, {"type": "p", "text": "كم مرة دخلت صفقة ومشت معك؟"}, {"type": "p", "text": "وكم مرة طلعت منها بربح بسيط وبعدها كملت تمشي لنفس هدفك اللي كنت حاطه من البداية؟"}, {"type": "p", "text": "إذا كنت متداول من فترة فغالباً صار لك هالموقف عشرات المرات"}]}, {"kind": "content", "title": "لعنة الخروج المبكر", "chapter": 1, "items": [{"type": "p", "text": "تدخل الصفقة"}, {"type": "p", "text": "تكسب 100 دولار"}, {"type": "p", "text": "تشوف الربح قدامك"}, {"type": "p", "text": "يبدأ عقلك يهمس لك:"}, {"type": "quote", "text": "\"قفل الحين قبل يرجع السوق عليك \""}, {"type": "p", "text": "تقفل"}]}, {"kind": "content", "title": "لعنة الخروج المبكر", "chapter": 1, "items": [{"type": "p", "text": "مرتاح"}, {"type": "p", "text": "مبسوط"}, {"type": "p", "text": "بعد نص ساعة تشوف الصفقة نفسها محققة 500 أو 1000 دولار"}, {"type": "p", "text": "هنا يبدأ الألم الحقيقي"}, {"type": "p", "text": "الغريب إن أغلب المتداولين يعتقدون إنهم يخافون من الخسارة"}, {"type": "p", "text": "لكن الواقع غير"}, {"type": "p", "text": "المتداول يخاف من شيئين:"}]}, {"kind": "content", "title": "لعنة الخروج المبكر", "chapter": 1, "items": [{"type": "p", "text": "أن ه يخسر"}, {"type": "p", "text": "وأن يشوف ربحه يختفي"}, {"type": "p", "text": "وعشان كذا يطلع بدري"}, {"type": "p", "text": "المشكلة أن الخروج المبكر ما يوجع اليوم"}, {"type": "p", "text": "يوجع بعد مئة صفقة"}, {"type": "p", "text": "لأنك إذا كانت خسارتك 200 دولار وربحك 100 دولار، فأنت حتى لو كانت نسبة نجاحك عالية راح تتعب كثير عشان تحقق نمو حقيقي للحساب"}, {"type": "p", "text": "كنت أعتقد أني أحتاج استراتيجية جديدة"}]}, {"kind": "content", "title": "لعنة الخروج المبكر", "chapter": 1, "items": [{"type": "p", "text": "مؤشر جديد"}, {"type": "p", "text": "أداة جديدة"}, {"type": "p", "text": "لكن الحقيقة كانت أبسط من كذا"}, {"type": "p", "text": "أنا كنت أهرب من الصفقة الرابحة قبل ما تعطيني كامل حقها"}, {"type": "p", "text": "والسوق ما يكافئ الشخص اللي يتوقع الاتجاه فقط"}, {"type": "p", "text": "السوق يكافئ الشخص اللي يعرف يجلس في الصفقة لين تنتهي فكرتها"}, {"type": "p", "text": "في يوم من الأيام جرب تحسب كم صفقة طلعت منها بدري"}]}, {"kind": "content", "title": "لعنة الخروج المبكر", "chapter": 1, "items": [{"type": "p", "text": "واجمع الأرباح اللي ضيعتها"}, {"type": "p", "text": "يمكن تكتشف أن مشكلتك مو في قراءة السوق"}, {"type": "p", "text": "مشكلتك أنك ما تعطي تحليلك فرصة يثبت نفسه"}, {"type": "p", "text": "وأحياناً أكبر عدو للمتداول مو السوق"}, {"type": "p", "text": "أكبر عدو له هو زر الإغلاق"}, {"type": "image", "src": "assets/visual-04.png"}, {"type": "callout", "text": "الفصل 02"}]}, {"kind": "chapter", "title": "عندما تصبح الخسارة شخصية", "chapter": 2, "items": []}, {"kind": "content", "title": "عندما تصبح الخسارة شخصية", "chapter": 2, "items": [{"type": "p", "text": "في بداية مشواري بالتداول كنت أعتقد أن الخسارة مجرد جزء من اللعبة"}, {"type": "p", "text": "لكن مع الوقت اكتشفت أن المشكلة مو في الخسارة نفسها"}, {"type": "p", "text": "المشكلة في طريقة تعاملنا معها"}, {"type": "p", "text": "تخيل تدخل صفقة"}, {"type": "p", "text": "تكون مقتنع فيها"}, {"type": "p", "text": "دارسها"}, {"type": "p", "text": "محدد دخولك ووقفك وهدفك"}]}, {"kind": "content", "title": "عندما تصبح الخسارة شخصية", "chapter": 2, "items": [{"type": "p", "text": "وفجأة السوق يضرب الوقف"}, {"type": "p", "text": "طبيعي"}, {"type": "p", "text": "هذا شيء يصير لأي متداول"}, {"type": "p", "text": "لكن هنا تبدأ المشكلة"}, {"type": "p", "text": "بدل ما تقول:"}, {"type": "quote", "text": "\"عادي، صفقة وخسرت \""}]}, {"kind": "content", "title": "عندما تصبح الخسارة شخصية", "chapter": 2, "items": [{"type": "p", "text": "تبدأ تقول:"}, {"type": "quote", "text": "\"مستحيل \""}, {"type": "quote", "text": "\"أنا صح والسوق غلط \""}, {"type": "quote", "text": "\"أكيد بيرجع \""}]}, {"kind": "content", "title": "عندما تصبح الخسارة شخصية", "chapter": 2, "items": [{"type": "quote", "text": "\"لازم أعوض \""}, {"type": "p", "text": "هنا تحولت الخسارة من رقم إلى معركة شخصية"}, {"type": "p", "text": "وأول ما تتحول الصفقة إلى معركة شخصية، تبدأ القرارات السيئة"}, {"type": "p", "text": "تدخل مرة ثانية بدون إشارة"}, {"type": "p", "text": "تكبر حجم العقود"}, {"type": "p", "text": "تلغي الوقف"}]}, {"kind": "content", "title": "عندما تصبح الخسارة شخصية", "chapter": 2, "items": [{"type": "p", "text": "تجلس تطارد السوق"}, {"type": "p", "text": "وتحاول تثبت أنك صح"}, {"type": "p", "text": "والسوق ما يهمه إذا كنت صح أو غلط"}, {"type": "p", "text": "ولا يعرف اسمك"}, {"type": "p", "text": "ولا يعرف كم خسرت أمس"}, {"type": "p", "text": "ولا يعرف أنك تحتاج تعوض"}, {"type": "p", "text": "السوق يتحرك وخلاص"}]}, {"kind": "content", "title": "عندما تصبح الخسارة شخصية", "chapter": 2, "items": [{"type": "p", "text": "من أكثر الأشياء اللي استوعبتها بعد سنوات أن المتداول المحترف ما يقيس نفسه بالصفقة الواحدة"}, {"type": "p", "text": "يقيس نفسه على مئة صفقة"}, {"type": "p", "text": "أما المتداول المتوتر ف المقياس لي نفسه بكل صفقة لحالها"}, {"type": "p", "text": "إذا ربح حس نفسه عبقري"}, {"type": "p", "text": "وإذا خسر حس نفسه فاشل"}, {"type": "p", "text": "وعشان كذا يتعب نفسياً"}, {"type": "p", "text": "في الحقيقة أنت مو فاشل إذا خسرت"}]}, {"kind": "content", "title": "عندما تصبح الخسارة شخصية", "chapter": 2, "items": [{"type": "p", "text": "وأنت مو عبقري إذا ربحت"}, {"type": "p", "text": "أنت فقط نفذت صفقة من ضمن سلسلة طويلة من الصفقات"}, {"type": "p", "text": "الخطأ الكبير أن تربط ثقتك بنفسك بنتيجة صفقة واحدة"}, {"type": "p", "text": "لأنك وقتها بتعيش على قطار سريع"}, {"type": "p", "text": "مرة فوق"}, {"type": "p", "text": "ومرة تحت"}, {"type": "p", "text": "مرة تشوف نفسك أفضل متداول"}]}, {"kind": "content", "title": "عندما تصبح الخسارة شخصية", "chapter": 2, "items": [{"type": "p", "text": "ومرة تشوف نفسك أسوأ متداول"}, {"type": "p", "text": "وما بين الاثنين يضيع الحساب"}, {"type": "p", "text": "أذكر قاعدة بسيطة غيرت نظرتي للتداول:"}, {"type": "p", "text": "الخسارة الطبيعية ما تحتاج تعويض"}, {"type": "p", "text": "الخسارة الطبيعية تحتاج صفقة جديدة حسب الخطة"}, {"type": "p", "text": "فرق كبير بين الاثنين"}, {"type": "p", "text": "لأن التعويض قرار عاطفي"}]}, {"kind": "content", "title": "عندما تصبح الخسارة شخصية", "chapter": 2, "items": [{"type": "p", "text": "أما الصفقة الجديدة فهي قرار احترافي"}, {"type": "p", "text": "إذا خسرت اليوم لا تسأل:"}, {"type": "p", "text": "كيف أعوض؟"}, {"type": "p", "text": "اسأل:"}, {"type": "p", "text": "هل ما زالت شروط خطتي موجودة؟"}, {"type": "p", "text": "إذا كانت موجودة ادخل"}, {"type": "p", "text": "إذا ما كانت موجودة اجلس"}]}, {"kind": "content", "title": "عندما تصبح الخسارة شخصية", "chapter": 2, "items": [{"type": "p", "text": "بكل بساطة"}, {"type": "p", "text": "لأن السوق يعطي فرص كل يوم"}, {"type": "p", "text": "لكن الحساب إذا راح، يمكن ما يرجع"}, {"type": "p", "text": "وأحياناً أكثر صفقة تحميك ليست الصفقة التي تدخلها"}, {"type": "p", "text": "بل الصفقة التي قررت ألا تدخلها"}, {"type": "image", "src": "assets/visual-05.png"}, {"type": "callout", "text": "الفصل 03"}]}, {"kind": "chapter", "title": "الصفقة اللي تبي تغيّر حياتك", "chapter": 3, "items": []}, {"kind": "content", "title": "الصفقة اللي تبي تغيّر حياتك", "chapter": 3, "items": [{"type": "p", "text": "إذا فيه فكرة دمرت حسابات أكثر من أي استراتيجية سيئة، فهي فكرة:"}, {"type": "quote", "text": "\"هذي الصفقة غير \""}, {"type": "p", "text": "كل متداول مر عليه هالشعور"}, {"type": "p", "text": "يشوف فرصة"}, {"type": "p", "text": "يتحمس"}, {"type": "p", "text": "يحس أن السوق واضح بشكل غير طبيعي"}]}, {"kind": "content", "title": "الصفقة اللي تبي تغيّر حياتك", "chapter": 3, "items": [{"type": "p", "text": "ويبدأ يقنع نفسه أن هالمرة مختلفة"}, {"type": "p", "text": "فيكبر حجم العقود"}, {"type": "p", "text": "يزيد المخاطرة"}, {"type": "p", "text": "ويتجاهل كل القواعد اللي كان مقتنع فيها قبل ساعة"}, {"type": "p", "text": "ليش ؟"}, {"type": "p", "text": "لأنه ما عاد يشوف الصفقة كصفقة"}, {"type": "p", "text": "صار يشوفها كحل لمشاكله"}]}, {"kind": "content", "title": "الصفقة اللي تبي تغيّر حياتك", "chapter": 3, "items": [{"type": "p", "text": "وفجأة تتحول الصفقة من فرصة إلى أمل"}, {"type": "p", "text": "وهنا تبدأ الكارثة"}, {"type": "p", "text": "السوق ما يعرف أنك متأخر في التزامات"}, {"type": "p", "text": "ولا يعرف أنك خسران من فترة"}, {"type": "p", "text": "ولا يعرف ان ظروفك المادية صعبة"}, {"type": "p", "text": "ولا يعرف أنك تحتاج دفعة قوية ترجعك للمسار"}, {"type": "p", "text": "السوق يتحرك حسب المشترين والبائعين فقط"}]}, {"kind": "content", "title": "الصفقة اللي تبي تغيّر حياتك", "chapter": 3, "items": [{"type": "p", "text": "أما ظروفك الشخصية فهي مسؤوليتك أنت"}, {"type": "p", "text": "من أكبر الأخطاء اللي وقعت فيها سابقاً أني كنت أبحث عن الصفقة الكبيرة"}, {"type": "p", "text": "الصفقة اللي تعوض كل شيء"}, {"type": "p", "text": "الصفقة اللي تنقل الحساب نقلة قوية"}, {"type": "p", "text": "الصفقة اللي أخيراً أقول بعدها:"}, {"type": "quote", "text": "\"ارتحت\""}]}, {"kind": "content", "title": "الصفقة اللي تبي تغيّر حياتك", "chapter": 3, "items": [{"type": "p", "text": "لكن مع الوقت اكتشفت شيء مزعج"}, {"type": "p", "text": "الربح الكبير غالباً ما جاء من الصفقات اللي كنت متحمس لها"}, {"type": "p", "text": "الربح الكبير جاء من صفقات عادية جداً"}, {"type": "p", "text": "صفقات نفذت فيها الخطة فقط"}, {"type": "p", "text": "بدون حماس او بدون خوف"}, {"type": "p", "text": "وبدون أحلام كبيرة"}, {"type": "p", "text": "المتداول الخاسر يحاول يكسب كثير من صفقة واحدة"}]}, {"kind": "content", "title": "الصفقة اللي تبي تغيّر حياتك", "chapter": 3, "items": [{"type": "p", "text": "المتداول الناجح يحاول يكسب قليلاً من مئات الصفقات"}, {"type": "p", "text": "وهذا الفرق الجوهري بينهم"}, {"type": "p", "text": "إذا دخلت السوق وأنت تحتاج صفقة تغير حياتك، فأنت غالباً في أخطر حالة نفسية ممكن تتداول فيها"}, {"type": "p", "text": "لأنك لن ترى السوق كما هو"}, {"type": "p", "text": "سترى ما تتمنى أن تراه"}, {"type": "p", "text": "وكل إشارة ستفسرها لصالحك"}, {"type": "p", "text": "وكل تحذير ستتجاهله"}]}, {"kind": "content", "title": "الصفقة اللي تبي تغيّر حياتك", "chapter": 3, "items": [{"type": "p", "text": "وكل مخاطرة ستبررها"}, {"type": "p", "text": "وفي النهاية تكون النتيجة معروفة"}, {"type": "p", "text": "ليس لأن تحليلك سيئ"}, {"type": "p", "text": "بل لأن طمعك أصبح أعلى من انضباطك"}, {"type": "p", "text": "تذكر دائماً:"}, {"type": "p", "text": "الحسابات الكبيرة لم تُبْنَ بصفقة خارقة"}, {"type": "p", "text": "بُنيت بعشرات ومئات القرارات الصحيحة الصغيرة"}]}, {"kind": "content", "title": "الصفقة اللي تبي تغيّر حياتك", "chapter": 3, "items": [{"type": "p", "text": "أما الصفقة التي تريد أن تغيّر حياتك؟"}, {"type": "p", "text": "فهي غالباً الصفقة ال لي راح ترجعك إلى نقطة البداية"}, {"type": "p", "text": "إذا كنت تبحث عن النجاح في التداول، فلا تبحث عن الضربة الكبيرة"}, {"type": "p", "text": "ابحث عن الاستمرارية"}, {"type": "p", "text": "لأن السوق يكافئ الصبور أكثر مما يكافئ الذكي"}, {"type": "p", "text": "ويكافئ المنضبط أكثر مما يكافئ الموهوب"}, {"type": "image", "src": "assets/visual-06.png"}]}, {"kind": "content", "title": "الصفقة اللي تبي تغيّر حياتك", "chapter": 3, "items": [{"type": "callout", "text": "الفصل 04"}]}, {"kind": "chapter", "title": "التداول تحت الضغط المالي", "chapter": 4, "items": []}, {"kind": "content", "title": "التداول تحت الضغط المالي", "chapter": 4, "items": [{"type": "p", "text": "فيه فرق كبير بين شخص يتداول لأنه يريد زيادة دخله"}, {"type": "p", "text": "وشخص يتداول لأنه يحتاج الفلوس"}, {"type": "p", "text": "الفرق بينهم مو بسيط مثل ما يعتقد البعض"}, {"type": "p", "text": "الفرق بينهم يغير طريقة التفكير بالكامل"}, {"type": "p", "text": "لما يكون عندك التزامات كثيرة"}, {"type": "p", "text": "أقساط"}, {"type": "p", "text": "ديون"}]}, {"kind": "content", "title": "التداول تحت الضغط المالي", "chapter": 4, "items": [{"type": "p", "text": "مصاريف"}, {"type": "p", "text": "أو تحتاج مبلغ معين خلال فترة قصيرة"}, {"type": "p", "text": "فأنت تدخل السوق بعقل مختلف"}, {"type": "p", "text": "حتى لو كنت تستخدم نفس الشارت"}, {"type": "p", "text": "ونفس الاستراتيجية"}, {"type": "p", "text": "ونفس الأدوات"}, {"type": "p", "text": "لأن المشكلة ليست في الشارت"}]}, {"kind": "content", "title": "التداول تحت الضغط المالي", "chapter": 4, "items": [{"type": "p", "text": "المشكلة في اللي يناظر الشارت"}, {"type": "p", "text": "المتداول المرتاح يبحث عن الفرصة"}, {"type": "p", "text": "أما المتداول المضغوط يبحث عن المال"}, {"type": "p", "text": "وهنا يبدأ الخلل"}, {"type": "p", "text": "يصير كل تأخير في الحركة مزعج"}, {"type": "p", "text": "كل تذبذب مخيف"}, {"type": "p", "text": "كل خسارة مؤلمة أكثر من حجمها الحقيقي"}]}, {"kind": "content", "title": "التداول تحت الضغط المالي", "chapter": 4, "items": [{"type": "p", "text": "وكل فرصة تبدو وكأنها آخر فرصة في الحياة"}, {"type": "p", "text": "لذلك تلاحظ أن الشخص المحتاج للمال غالباً يدخل أكثر"}, {"type": "p", "text": "ويخاطر أكثر"}, {"type": "p", "text": "ويصبر أقل"}, {"type": "p", "text": "ويخاف أكثر"}, {"type": "p", "text": "رغم أنه يحتاج أن يفعل العكس تماماً"}, {"type": "p", "text": "من أصعب الحقائق التي تعلمتها في التداول:"}]}, {"kind": "content", "title": "التداول تحت الضغط المالي", "chapter": 4, "items": [{"type": "p", "text": "السوق ما يهتم بظروفك"}, {"type": "p", "text": "إذا كنت تحتاج ألف دولار اليوم"}, {"type": "p", "text": "أو عشرة آلاف"}, {"type": "p", "text": "أو مليون"}, {"type": "p", "text": "السوق لن يعطيك شيئاً لأنك تحتاجه"}, {"type": "p", "text": "السوق يعطيك على قدر جودة قراراتك فقط"}, {"type": "p", "text": "ولذلك أحياناً يكون أفضل قرار تداول هو ألا تتداول"}]}, {"kind": "content", "title": "التداول تحت الضغط المالي", "chapter": 4, "items": [{"type": "p", "text": "إذا كنت غاضباً"}, {"type": "p", "text": "أو خائفاً"}, {"type": "p", "text": "أو تفكر في فاتورة تنتظرك"}, {"type": "p", "text": "أو دين يؤرقك"}, {"type": "p", "text": "فأنت لا ترى السوق بوضوح"}, {"type": "p", "text": "أنت ترى مشكلتك المالية على الشارت"}, {"type": "p", "text": "وهذا شيء خطير جداً"}]}, {"kind": "content", "title": "التداول تحت الضغط المالي", "chapter": 4, "items": [{"type": "p", "text": "كثير من المتداولين يعتقد أن الحل هو زيادة العقود"}, {"type": "p", "text": "لكن الواقع أن زيادة الضغط تحتاج تقليل العقود"}, {"type": "p", "text": "وزيادة الانضباط"}, {"type": "p", "text": "وزيادة الصبر"}, {"type": "p", "text": "لأنك إذا كنت تغرق، فآخر شيء تحتاجه هو أن تحمل نفسك وزناً إضافياً"}, {"type": "p", "text": "في النهاية تذكر:"}, {"type": "p", "text": "أخطر صفقة ليست الصفقة الخاسرة"}]}, {"kind": "content", "title": "التداول تحت الضغط المالي", "chapter": 4, "items": [{"type": "p", "text": "أخطر صفقة هي الصفقة التي دخلتها وأنت تحاول الهروب من واقعك المالي"}, {"type": "p", "text": "لأنك وقتها لا تتداول"}, {"type": "p", "text": "أنت تراهن على الأمل"}, {"type": "p", "text": "والأمل ليس استراتيجية"}, {"type": "image", "src": "assets/visual-07.png"}, {"type": "callout", "text": "الفصل 05"}]}, {"kind": "chapter", "title": "إدمان البحث عن الاستراتيجية السحرية", "chapter": 5, "items": []}, {"kind": "content", "title": "إدمان البحث عن الاستراتيجية السحرية", "chapter": 5, "items": [{"type": "p", "text": "في بداية التداول كنت أعتقد أن مشكلتي في الاستراتيجية"}, {"type": "p", "text": "إذا خسرت أسبوعاً قلت المشكلة في الدخول"}, {"type": "p", "text": "إذا خسرت شهراً قلت المشكلة في المؤشرات"}, {"type": "p", "text": "إذا خسرت أكثر قلت أكيد فيه سر ما أعرفه"}, {"type": "p", "text": "وأبدأ رحلة جديدة"}, {"type": "p", "text": "أبحث"}, {"type": "p", "text": "وأقرأ"}]}, {"kind": "content", "title": "إدمان البحث عن الاستراتيجية السحرية", "chapter": 5, "items": [{"type": "p", "text": "وأشاهد مقاطع"}, {"type": "p", "text": "وأغير الإعدادات"}, {"type": "p", "text": "وأضيف مؤشرات"}, {"type": "p", "text": "وأحذف مؤشرات"}, {"type": "p", "text": "وأجرب طريقة جديدة"}, {"type": "p", "text": "وأعيد نفس الدائرة من جديد"}, {"type": "p", "text": "والمشكلة أن هذا الشعور منطقي جداً"}]}, {"kind": "content", "title": "إدمان البحث عن الاستراتيجية السحرية", "chapter": 5, "items": [{"type": "p", "text": "لأن العقل يحب فكرة أن المشكلة خارجية"}, {"type": "p", "text": "أسهل بكثير أن تقول:"}, {"type": "quote", "text": "\"الاستراتيجية سيئة \""}, {"type": "p", "text": "من أن تقول:"}, {"type": "quote", "text": "\"أنا ما التزمت بالاستراتيجية \""}]}, {"kind": "content", "title": "إدمان البحث عن الاستراتيجية السحرية", "chapter": 5, "items": [{"type": "p", "text": "وهنا يقع كثير من المتداولين في فخ خطير"}, {"type": "p", "text": "كلما خسروا غيروا الخطة"}, {"type": "p", "text": "وكلما غيروا الخطة عادوا إلى نقطة الصفر"}, {"type": "p", "text": "تخيل مزارعاً يزرع بذرة"}, {"type": "p", "text": "وبعد يومين يحفر الأرض ليتأكد أنها تنمو"}, {"type": "p", "text": "ثم يزرع بذرة جديدة"}, {"type": "p", "text": "ثم يحفر مرة ثانية"}]}, {"kind": "content", "title": "إدمان البحث عن الاستراتيجية السحرية", "chapter": 5, "items": [{"type": "p", "text": "هل ستحصل على محصول؟"}, {"type": "p", "text": "طبعاً لا"}, {"type": "p", "text": "وهذا بالضبط ما يفعله كثير من المتداولين"}, {"type": "p", "text": "يعطون الاستراتيجية أسبوعاً"}, {"type": "p", "text": "وأحياناً يومين فقط"}, {"type": "p", "text": "ثم يعلنون فشلها"}, {"type": "p", "text": "وينتقلون لغيرها"}]}, {"kind": "content", "title": "إدمان البحث عن الاستراتيجية السحرية", "chapter": 5, "items": [{"type": "p", "text": "بعد سنوات اكتشفت حقيقة مزعجة"}, {"type": "p", "text": "أغلب الاستراتيجيات المعروفة تستطيع تحقيق أرباح إذا تم تنفيذها بانضباط"}, {"type": "p", "text": "لكن أغلب المتداولين لا يعطون أي استراتيجية الوقت الكافي لإثبات نفسها"}, {"type": "p", "text": "يبحثون عن الكمال"}, {"type": "p", "text": "والكمال غير موجود في السوق"}, {"type": "p", "text": "لا توجد استراتيجية تربح دائماً"}, {"type": "p", "text": "ولا يوجد مؤشر يتنبأ بكل حركة"}]}, {"kind": "content", "title": "إدمان البحث عن الاستراتيجية السحرية", "chapter": 5, "items": [{"type": "p", "text": "ولا توجد أداة تمنع الخسارة"}, {"type": "p", "text": "كل شيء في التداول عبارة عن احتمالات"}, {"type": "p", "text": "ليس أكثر"}, {"type": "p", "text": "المشكلة أن بعض الناس يقضي سنوات يتعلم الدخول"}, {"type": "p", "text": "ولا يقضي شهراً واحداً يتعلم الانضباط"}, {"type": "p", "text": "يتقن المؤشرات"}, {"type": "p", "text": "ويتقن التحليل"}]}, {"kind": "content", "title": "إدمان البحث عن الاستراتيجية السحرية", "chapter": 5, "items": [{"type": "p", "text": "ويتقن قراءة الشارت"}, {"type": "p", "text": "لكنه لا يتقن التحكم بنفسه"}, {"type": "p", "text": "وفي النهاية يخسر"}, {"type": "p", "text": "ليس لأنه لا يعرف"}, {"type": "p", "text": "بل لأنه لا ينفذ ما يعرفه"}, {"type": "p", "text": "من أكثر الجمل التي غيرت نظرتي للتداول:"}, {"type": "p", "text": "الاستراتيجية الجديدة لن تحل مشكلة عدم الانضباط"}]}, {"kind": "content", "title": "إدمان البحث عن الاستراتيجية السحرية", "chapter": 5, "items": [{"type": "p", "text": "لأنك ستأخذ عاداتك القديمة معك إليها"}, {"type": "p", "text": "إذا كنت تخرج بدري اليوم"}, {"type": "p", "text": "ستخرج بدري غداً"}, {"type": "p", "text": "إذا كنت تكسر الوقف اليوم"}, {"type": "p", "text": "ستكسره مع أي استراتيجية جديدة"}, {"type": "p", "text": "إذا كنت تطارد السوق اليوم"}, {"type": "p", "text": "ستطارده مهما غيرت الأدوات"}]}, {"kind": "content", "title": "إدمان البحث عن الاستراتيجية السحرية", "chapter": 5, "items": [{"type": "p", "text": "لذلك قبل أن تبحث عن خطة جديدة اسأل نفسك سؤالاً بسيطاً:"}, {"type": "p", "text": "هل أعطيت الخطة الحالية حقها الكامل؟"}, {"type": "p", "text": "إذا كانت الإجابة لا"}, {"type": "p", "text": "فأنت لا تحتاج استراتيجية جديدة"}, {"type": "p", "text": "أنت تحتاج التزاماً جديداً"}, {"type": "p", "text": "وفي كثير من الأحيان، الفرق بين المتداول الخاسر والمتداول الرابح ليس استراتيجية أفضل"}, {"type": "p", "text": "بل صبر أطول"}]}, {"kind": "content", "title": "إدمان البحث عن الاستراتيجية السحرية", "chapter": 5, "items": [{"type": "image", "src": "assets/visual-08.png"}, {"type": "callout", "text": "الفصل 06"}]}, {"kind": "chapter", "title": "لماذا ينجح المبتدئ أحياناً ويفشل المحترف؟", "chapter": 6, "items": []}, {"kind": "content", "title": "لماذا ينجح المبتدئ أحياناً ويفشل المحترف؟", "chapter": 6, "items": [{"type": "p", "text": "إذا كنت في السوق من فترة طويلة، فأغلب الظن أنك شفت هالمشهد أكثر من مرة"}, {"type": "p", "text": "شخص جديد توه فاتح حساب"}, {"type": "p", "text": "ما يعرف وش يعني إدارة رأس مال"}, {"type": "p", "text": "ولا يعرف وش يعني نسبة مخاطرة"}, {"type": "p", "text": "ولا يعرف الفرق بين الدعم والمقاومة إلا بالكاد"}, {"type": "p", "text": "وفجأة يحقق أرباح محترمة"}, {"type": "p", "text": "وأنت جالس تطالع الشاشة تقول:"}]}, {"kind": "content", "title": "لماذا ينجح المبتدئ أحياناً ويفشل المحترف؟", "chapter": 6, "items": [{"type": "quote", "text": "\"طيب وأنا وش ناقصني؟\""}, {"type": "p", "text": "والحقيقة أن الموضوع أغرب مما يبدو"}, {"type": "p", "text": "المبتدئ أحياناً ينجح لأنه ما يعرف كمية المخاطر الموجودة"}, {"type": "p", "text": "بينما المحترف أحياناً يفشل لأنه يعرفها كلها"}, {"type": "p", "text": "المبتدئ يدخل"}, {"type": "p", "text": "يضغط شراء"}]}, {"kind": "content", "title": "لماذا ينجح المبتدئ أحياناً ويفشل المحترف؟", "chapter": 6, "items": [{"type": "p", "text": "ويضغط بيع"}, {"type": "p", "text": "وخلص الموضوع"}, {"type": "p", "text": "أما المحترف فقد يبدأ يحلل من فريم اليومي"}, {"type": "p", "text": "ثم الأربع ساعات"}, {"type": "p", "text": "ثم الساعة"}, {"type": "p", "text": "ثم الربع ساعة"}, {"type": "p", "text": "ثم الخمس دقائق"}]}, {"kind": "content", "title": "لماذا ينجح المبتدئ أحياناً ويفشل المحترف؟", "chapter": 6, "items": [{"type": "p", "text": "ثم الدقيقة"}, {"type": "p", "text": "ثم يبدأ يشوف أشياء ما كانت موجودة أصلاً"}, {"type": "p", "text": "وفي النهاية تضيع عليه الصفقة وهو ما زال يحلل"}, {"type": "p", "text": "السوق تحرك"}, {"type": "p", "text": "وهو ما زال يجهز الخطة للخطة اللي قبل الخطة"}, {"type": "p", "text": "أحياناً كثرة الخبرة تتحول إلى عبء"}, {"type": "p", "text": "لأنك تبدأ تشوف ألف احتمال"}]}, {"kind": "content", "title": "لماذا ينجح المبتدئ أحياناً ويفشل المحترف؟", "chapter": 6, "items": [{"type": "p", "text": "بينما المبتدئ لا يرى إلا احتمالاً واحداً"}, {"type": "p", "text": "وهنا يظهر شيء خطير اسمه:"}, {"type": "p", "text": "شلل التحليل"}, {"type": "p", "text": "تجلس تحلل"}, {"type": "p", "text": "وتحلل"}, {"type": "p", "text": "وتحلل"}, {"type": "p", "text": "إلى أن تنتهي الفرصة"}]}, {"kind": "content", "title": "لماذا ينجح المبتدئ أحياناً ويفشل المحترف؟", "chapter": 6, "items": [{"type": "p", "text": "ثم تقول:"}, {"type": "quote", "text": "\"كنت عارف \""}, {"type": "p", "text": "طبعاً كنت عارف"}, {"type": "p", "text": "لكن السوق ما يدفع فلوس على النوايا"}, {"type": "p", "text": "السوق يدفع على التنفيذ"}, {"type": "p", "text": "ومن الأشياء المضحكة في التداول أن المبتدئ إذا ربح ثلاث صفقات يشعر أنه عبقري"}]}, {"kind": "content", "title": "لماذا ينجح المبتدئ أحياناً ويفشل المحترف؟", "chapter": 6, "items": [{"type": "p", "text": "والمحترف إذا خسر ثلاث صفقات يبدأ يشك في نفسه"}, {"type": "p", "text": "مع أن الثلاث صفقات لا تعني شيئاً على المدى الطويل"}, {"type": "p", "text": "مرة قابلت متداول قال لي:"}, {"type": "quote", "text": "\"خسرت صفقتين متتاليتين وقال أحس الاستراتيجية انتهت \""}, {"type": "p", "text": "قلت له:"}, {"type": "p", "text": "\" \" لو كانت الاستراتيجيات تموت من خسارتين، كان وارن بافيت موظف كاشير"}]}, {"kind": "content", "title": "لماذا ينجح المبتدئ أحياناً ويفشل المحترف؟", "chapter": 6, "items": [{"type": "p", "text": "لكن هذه طبيعة العقل البشري"}, {"type": "p", "text": "يريد نتائج فورية"}, {"type": "p", "text": "ويريد تأكيداً دائماً أنه على الطريق الصحيح"}, {"type": "p", "text": "والسوق لا يعطي هذا النوع من الطمأنينة"}, {"type": "p", "text": "السوق أحياناً يعطيك خمس خسائر متتالية"}, {"type": "p", "text": "ثم يعوضها كلها بصفقتين فقط"}, {"type": "p", "text": "ولهذا السبب المتداول الناجح لا يقيم نفسه كل يوم"}]}, {"kind": "content", "title": "لماذا ينجح المبتدئ أحياناً ويفشل المحترف؟", "chapter": 6, "items": [{"type": "p", "text": "ولا كل أسبوع"}, {"type": "p", "text": "ولا حتى كل صفقة"}, {"type": "p", "text": "يقيم نفسه بعد عدد كبير من الصفقات"}, {"type": "p", "text": "لأن الحقيقة البسيطة هي:"}, {"type": "p", "text": "أي شخص يستطيع أن يربح اليوم"}, {"type": "p", "text": "لكن ليس أي شخص يستطيع أن يربح سنة كاملة"}, {"type": "p", "text": "وهنا يظهر الفرق الحقيقي"}]}, {"kind": "content", "title": "لماذا ينجح المبتدئ أحياناً ويفشل المحترف؟", "chapter": 6, "items": [{"type": "p", "text": "الفرق ليس في الذكاء"}, {"type": "p", "text": "ولا في عدد المؤشرات"}, {"type": "p", "text": "ولا في عدد الشاشات الموجودة على المكتب"}, {"type": "p", "text": "بعض المتداولين عنده شاشات أكثر من غرفة التحكم في مطار"}, {"type": "p", "text": "وفي النهاية يخسر مثل غيره"}, {"type": "p", "text": "الفرق الحقيقي في القدرة على الالتزام"}, {"type": "p", "text": "القدرة على الصبر"}]}, {"kind": "content", "title": "لماذا ينجح المبتدئ أحياناً ويفشل المحترف؟", "chapter": 6, "items": [{"type": "p", "text": "والقدرة على تنفيذ الخطة حتى في الأيام المملة"}, {"type": "p", "text": "لأن التداول المربح غالباً ممل"}, {"type": "p", "text": "أما التداول المليء بالإثارة والحماس والضغط النفسي؟"}, {"type": "p", "text": "فغالباً يكون مكلفاً جداً"}, {"type": "p", "text": "وفي النهاية تذكر:"}, {"type": "p", "text": "السوق لا يوزع جوائز على أكثر شخص يعرف"}, {"type": "p", "text": "السوق يكافئ أكثر شخص يطبق ما يعرفه"}]}, {"kind": "content", "title": "لماذا ينجح المبتدئ أحياناً ويفشل المحترف؟", "chapter": 6, "items": [{"type": "image", "src": "assets/visual-09.png"}, {"type": "callout", "text": "الفصل 07"}]}, {"kind": "chapter", "title": "الحقيقة التي لا يريد أحد سماعها", "chapter": 7, "items": []}, {"kind": "content", "title": "الحقيقة التي لا يريد أحد سماعها", "chapter": 7, "items": [{"type": "p", "text": "إذا كنت تبحث عن الحقيقة المريحة، فهذا الفصل مو لك"}, {"type": "p", "text": "أما إذا كنت تبحث عن الحقيقة اللي ممكن تغيّر نتائجك فعلاً، فكمّل قراءة"}, {"type": "p", "text": "بعد سنوات من التداول"}, {"type": "p", "text": "ومئات الساعات أمام الشاشات"}, {"type": "p", "text": "وتجربة مؤشرات واستراتيجيات وأدوات أكثر مما أتذكر"}, {"type": "p", "text": "وصلت إلى نتيجة بسيطة جداً"}, {"type": "p", "text": "مزعجة"}]}, {"kind": "content", "title": "الحقيقة التي لا يريد أحد سماعها", "chapter": 7, "items": [{"type": "p", "text": "لكنها حقيقية"}, {"type": "p", "text": "أغلب المتداولين يعرفون أكثر مما يحتاجون"}, {"type": "p", "text": "لكنهم يطبقون أقل مما يجب"}, {"type": "p", "text": "نعم"}, {"type": "p", "text": "المشكلة غالباً مو في نقص المعرفة"}, {"type": "p", "text": "المشكلة في نقص التنفيذ"}, {"type": "p", "text": "كم مرة تعلمت قاعدة جديدة؟"}]}, {"kind": "content", "title": "الحقيقة التي لا يريد أحد سماعها", "chapter": 7, "items": [{"type": "p", "text": "وكم مرة التزمت بها فعلاً؟"}, {"type": "p", "text": "كم مرة قلت:"}, {"type": "quote", "text": "\"من بكرة ما راح أطارد السوق \""}, {"type": "p", "text": "ثم طاردته بعد يومين؟"}, {"type": "p", "text": "كم مرة قلت:"}, {"type": "quote", "text": "\"راح أخاطر بنسبة ثابتة \""}]}, {"kind": "content", "title": "الحقيقة التي لا يريد أحد سماعها", "chapter": 7, "items": [{"type": "p", "text": "ثم غيرتها لأنك كنت متحمس لصفقة معينة؟"}, {"type": "p", "text": "كم مرة كتبت خطة تداول؟"}, {"type": "p", "text": "ثم أول ما اشتدت الحركة نسيتها كلها؟"}, {"type": "p", "text": "المشكلة أن العقل يحب التعلم أكثر من التطبيق"}, {"type": "p", "text": "لأن التعلم ممتع"}, {"type": "p", "text": "أما التطبيق فمتعب"}, {"type": "p", "text": "مشاهدة مقطع عن التداول أسهل من الالتزام بالخطة أسبوعاً كاملاً"}]}, {"kind": "content", "title": "الحقيقة التي لا يريد أحد سماعها", "chapter": 7, "items": [{"type": "p", "text": "شراء كتاب أسهل من تنفيذ ما فيه"}, {"type": "p", "text": "إضافة مؤشر جديد أسهل من الاعتراف أن المشكلة في الانضباط"}, {"type": "p", "text": "ولهذا السبب تجد بعض المتداولين يملكون معرفة ضخمة"}, {"type": "p", "text": "لكن نتائجهم متواضعة"}, {"type": "p", "text": "ليس لأنهم أغبياء"}, {"type": "p", "text": "بل لأنهم يهربون من الجزء الصعب"}, {"type": "p", "text": "والجزء الصعب ليس التحليل"}]}, {"kind": "content", "title": "الحقيقة التي لا يريد أحد سماعها", "chapter": 7, "items": [{"type": "p", "text": "الجزء الصعب هو الالتزام"}, {"type": "p", "text": "في فترة من الفترات كنت أعتقد أني إذا وجدت الأداة المناسبة، كل شيء سيتغير"}, {"type": "p", "text": "ثم اعتقدت أن المشكلة في المنصة"}, {"type": "p", "text": "ثم في السوق"}, {"type": "p", "text": "ثم في التوقيت"}, {"type": "p", "text": "ثم في الأخبار"}, {"type": "p", "text": "ثم في السيولة"}]}, {"kind": "content", "title": "الحقيقة التي لا يريد أحد سماعها", "chapter": 7, "items": [{"type": "p", "text": "وفي النهاية اكتشفت أن أغلب المعارك كانت تدور بين ي وبين نفسي"}, {"type": "p", "text": "السوق كان مجرد مسرح"}, {"type": "p", "text": "أما المعركة الحقيقية فكانت داخل ي انا"}, {"type": "p", "text": "وهذه نقطة لا يحب كثير من المتداولين سماعها"}, {"type": "p", "text": "لأنها تسحب منهم الأعذار"}, {"type": "p", "text": "عندما تقول إن المشكلة في السوق، فليس عليك فعل شيء"}, {"type": "p", "text": "أما عندما تكتشف أن المشكلة في قراراتك، فهنا تبدأ المسؤولية"}]}, {"kind": "content", "title": "الحقيقة التي لا يريد أحد سماعها", "chapter": 7, "items": [{"type": "p", "text": "والمسؤولية ثقيلة"}, {"type": "p", "text": "لكنها أيضاً خبر جيد"}, {"type": "p", "text": "لأنك لا تستطيع التحكم بالسوق"}, {"type": "p", "text": "لكن تستطيع التحكم بنفسك"}, {"type": "p", "text": "لا تستطيع التحكم بالأخبار"}, {"type": "p", "text": "لكن تستطيع التحكم بحجم العقود"}, {"type": "p", "text": "لا تستطيع التحكم بالحركة القادمة"}]}, {"kind": "content", "title": "الحقيقة التي لا يريد أحد سماعها", "chapter": 7, "items": [{"type": "p", "text": "لكن تستطيع التحكم بالمخاطرة"}, {"type": "p", "text": "وهنا يبدأ التحول الحقيقي"}, {"type": "p", "text": "يوم تتوقف عن محاولة السيطرة على السوق"}, {"type": "p", "text": "وتبدأ بالسيطرة على نفسك"}, {"type": "p", "text": "في ذلك اليوم تبدأ رحلتك الحقيقية نحو الربحية"}, {"type": "p", "text": "قد لا يكون هذا الكلام جذاباً"}, {"type": "p", "text": "ولا يصلح عنواناً لفيديو فيه صورة سيارة فارهة"}]}, {"kind": "content", "title": "الحقيقة التي لا يريد أحد سماعها", "chapter": 7, "items": [{"type": "p", "text": "لكنه أقرب شيء للحقيقة"}, {"type": "p", "text": "وفي التداول، الحقيقة دائماً أغلى من الأحلام"}, {"type": "p", "text": "لأن الأحلام تبيع الدورات"}, {"type": "p", "text": "أما الحقيقة فتبني الحسابات"}, {"type": "image", "src": "assets/visual-10.png"}, {"type": "callout", "text": "الفصل 08"}]}, {"kind": "chapter", "title": "الطريق إلى الربحية", "chapter": 8, "items": []}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "p", "text": "إذا وصلت إلى هنا، فأنت غالباً لاحظت شيئاً مهماً"}, {"type": "p", "text": "ولا واحد من الفصول السابقة تكلم عن مؤشر سحري"}, {"type": "p", "text": "ولا استراتيجية سرية"}, {"type": "p", "text": "ولا إعدادات مخفية لا يعرفها إلا القلة"}, {"type": "p", "text": "لأن الحقيقة أبسط من كذا"}, {"type": "p", "text": "المشكلة في التداول نادراً تكون في نقطة الدخول"}, {"type": "p", "text": "المشكلة غالباً تبدأ بعد الدخول"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "p", "text": "بعد ما تبدأ المشاعر تشتغل"}, {"type": "p", "text": "الخوف الطمع التردد الانتقام والضغط"}, {"type": "p", "text": "كلها تدخل فجأة على الخط"}, {"type": "p", "text": "وتحاول تخرب عليك الخطة"}, {"type": "p", "text": "ولهذا السبب الربحية ليست حدثاً"}, {"type": "p", "text": "الربحية عادة"}, {"type": "p", "text": "مجموعة تصرفات صغيرة تتكرر كل يوم"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "p", "text": "في البداية كنت أعتقد أن المتداول الناجح شخص خارق"}, {"type": "p", "text": "عنده قدرة عجيبة على قراءة السوق"}, {"type": "p", "text": "ويعرف الحركة قبل ما تحصل"}, {"type": "p", "text": "لكن بعد سنوات اكتشفت أن أغلب المتداولين الناجحين عاديين جداً"}, {"type": "p", "text": "بعضهم تحليله أقل من ناس كثير"}, {"type": "p", "text": "لكن عنده شيء واحد مهم"}, {"type": "p", "text": "الانضباط"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "p", "text": "يفعل الأشياء الصحيحة حتى إذا ما كان وده يفعلها"}, {"type": "p", "text": "ويترك الأشياء الخاطئة حتى إذا كان متحمساً لها"}, {"type": "p", "text": "وهذا الفرق كله"}, {"type": "p", "text": "إذا كنت تبحث عن نقطة بداية حقيقية، فابدأ من هنا:"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "subhead", "text": "أولاً: توقف عن محاولة الثراء السريع"}, {"type": "p", "text": "السوق ليس ماكينة صرافة"}, {"type": "p", "text": "ولا جمعية خيرية"}, {"type": "p", "text": "ولا مكان لتحقيق المعجزات"}, {"type": "p", "text": "كل شخص دخل السوق وهو يبحث عن ضربة العمر غالباً خرج وهو يبحث عن رأس ماله"}, {"type": "p", "text": "ركز على الاستمرارية"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "p", "text": "واترك الأحلام الكبيرة جانباً"}, {"type": "p", "text": "الأرباح الكبيرة تأتي من تراكم الأرباح الصغيرة"}, {"type": "p", "text": "وليس العكس"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "subhead", "text": "ثانياً: قلل عدد القرارات"}, {"type": "p", "text": "كل قرار إضافي فرصة إضافية للخطأ"}, {"type": "p", "text": "إذا كانت لديك خطة واضحة فلا تفاوض نفسك أثناء الصفقة"}, {"type": "p", "text": "لأنك غالباً لن تتفاوض"}, {"type": "p", "text": "أنت ستتنازل"}, {"type": "p", "text": "وهناك فرق كبير بين الاثنين"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "subhead", "text": "ثالثاً: اجعل الخسارة جزءاً من اللعبة"}, {"type": "p", "text": "لا توجد طريقة تمنع الخسارة"}, {"type": "p", "text": "كما لا توجد سيارة لا تتعطل"}, {"type": "p", "text": "ولا تجارة بلا مخاطر"}, {"type": "p", "text": "ولا حياة بلا مشاكل"}, {"type": "p", "text": "الخسارة ليست دليل فشل"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "p", "text": "الخسارة جزء من تكلفة العمل"}, {"type": "p", "text": "مثل البنزين لل سيارة"}, {"type": "p", "text": "ومثل الإيجار لصاحب المحل"}, {"type": "p", "text": "ومثل الرواتب للشركات"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "subhead", "text": "رابعاً: لا تجعل السوق محور حياتك"}, {"type": "p", "text": "من أكثر الفترات سوءاً في التداول هي الفترات التي يصبح فيها السوق كل شيء"}, {"type": "p", "text": "تصحى على السوق"}, {"type": "p", "text": "وتنام على السوق"}, {"type": "p", "text": "وتفكر بالسوق"}, {"type": "p", "text": "وتحلم بالسوق"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "p", "text": "وتتوتر بسبب السوق"}, {"type": "p", "text": "في النهاية تبدأ جودة قراراتك بالانخفاض"}, {"type": "p", "text": "لأنك أصبحت مرهقاً"}, {"type": "p", "text": "خذ فترات راحة"}, {"type": "p", "text": "مارس الرياضة"}, {"type": "p", "text": "اقرأ"}, {"type": "p", "text": "تعلم شيئاً جديداً"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "p", "text": "عش حياتك"}, {"type": "p", "text": "السوق موجود اليوم"}, {"type": "p", "text": "وسيكون موجوداً غداً"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "subhead", "text": "خامساً: ركز على التنفيذ لا على النتائج"}, {"type": "p", "text": "هذه من أصعب النقاط"}, {"type": "p", "text": "لأن العقل يحب النتائج"}, {"type": "p", "text": "لكن المتداول المحترف يركز على شيء مختلف"}, {"type": "p", "text": "يركز على جودة التنفيذ"}, {"type": "p", "text": "إذا نفذت خطتك بشكل صحيح فأنت نجحت"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "p", "text": "حتى لو خسرت الصفقة"}, {"type": "p", "text": "أما إذا كسرت الخطة وربحت"}, {"type": "p", "text": "فأنت لم تنجح"}, {"type": "p", "text": "أنت فقط كنت محظوظاً"}, {"type": "p", "text": "والحظ لا يمكن الاعتماد عليه"}, {"type": "p", "text": "وأخيراً"}, {"type": "p", "text": "بعد كل هذه السنوات تعلمت شيئاً واحداً لو عاد بي الزمن إلى أول يوم تداول لكتبته أمام الشاشة بخط كبير:"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "p", "text": "السوق ليس اختباراً للذكاء"}, {"type": "p", "text": "السوق اختبار للانضباط"}, {"type": "p", "text": "ولهذا ترى أشخاصاً أذكياء جداً يخسرون"}, {"type": "p", "text": "وترى أشخاصاً عاديين يحققون نتائج ممتازة"}, {"type": "p", "text": "ليس لأنهم يعرفون أكثر"}, {"type": "p", "text": "بل لأنهم يطبقون ما يعرفون"}, {"type": "p", "text": "إذا خرجت من هذا الكتاب بفكرة واحدة فقط فلتكن هذه:"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "p", "text": "لن يغيرك السوق"}, {"type": "p", "text": "ولن تنقذك استراتيجية جديدة"}, {"type": "p", "text": "ولن يحل مشاكلك مؤشر جديد"}, {"type": "p", "text": "اليوم الذي تتعلم فيه إدارة نفسك"}, {"type": "p", "text": "هو اليوم الذي تبدأ فيه إدارة حسابك"}, {"type": "p", "text": "وما دام رأس المال موجوداً، فالفرص لا تنتهي"}, {"type": "p", "text": "أما إذا انتهى رأس المال"}]}, {"kind": "content", "title": "الطريق إلى الربحية", "chapter": 8, "items": [{"type": "p", "text": "فلن تنفعك كل الفرص في العالم"}, {"type": "image", "src": "assets/visual-02.png"}, {"type": "callout", "text": "الفصل 09"}]}, {"kind": "chapter", "title": "رسالة إلى المتداول", "chapter": 9, "items": []}, {"kind": "content", "title": "رسالة إلى المتداول", "chapter": 9, "items": [{"type": "p", "text": "إذا كنت تقرأ هذه الكلمات بعد خسارة موجعة، فأعرف شعورك جيداً"}, {"type": "p", "text": "أعرف كيف يبدو النظر إلى الحساب بعد يوم سيئ"}, {"type": "p", "text": "وأعرف الإحباط الذي يأتي عندما ترى السوق يمشي كما توقعت بعد خروجك"}, {"type": "p", "text": "وأعرف شعور البحث المستمر عن شيء مفقود تعتقد أنه سيغير كل شيء"}, {"type": "p", "text": "لكن اسمح لي أن أقول لك شيئاً تعلمته بعد وقت طويل:"}, {"type": "p", "text": "أغلبنا لم يكن ينقصه مؤشر جديد"}, {"type": "p", "text": "ولا استراتيجية جديدة"}]}, {"kind": "content", "title": "رسالة إلى المتداول", "chapter": 9, "items": [{"type": "p", "text": "ولا شاشة إضافية"}, {"type": "p", "text": "كان ينقصنا الهدوء"}, {"type": "p", "text": "والصبر"}, {"type": "p", "text": "والالتزام"}, {"type": "p", "text": "التداول رحلة طويلة"}, {"type": "p", "text": "وأكبر خطأ أن تتعامل معها وكأنها سباق قصير"}, {"type": "p", "text": "تعلم"}]}, {"kind": "content", "title": "رسالة إلى المتداول", "chapter": 9, "items": [{"type": "p", "text": "وتطور"}, {"type": "p", "text": "واخطئ"}, {"type": "p", "text": "وتعلم من أخطائك"}, {"type": "p", "text": "لكن لا تجعل خسارة مؤقتة تقنعك أنك فاشل"}, {"type": "p", "text": "فالسوق لا يكافئ الأسرع"}, {"type": "p", "text": "ولا الأذكى"}, {"type": "p", "text": "السوق يكافئ من يبقى واقفاً بعد أن يستسلم الآخرون"}]}, {"kind": "content", "title": "رسالة إلى المتداول", "chapter": 9, "items": [{"type": "p", "text": "حافظ على رأس مالك"}, {"type": "p", "text": "حافظ على هدوئك"}, {"type": "p", "text": "وحافظ على نفسك"}, {"type": "p", "text": "أما الفرص"}, {"type": "p", "text": "فلن تنتهي أبداً"}]}], "chapterStart": [3, 10, 21, 31, 40, 52, 65, 76, 94]}</script>
+<script>
+const BOOK = JSON.parse(document.getElementById('book-data').textContent);
+const STORE_KEY = 'curse-exit-flipbook-page-reversed';
+const flipbook = document.getElementById('flipbook');
+const tocPanel = document.getElementById('tocPanel');
+const drawerShade = document.getElementById('drawerShade');
+const progress = document.getElementById('progress');
+const counter = document.getElementById('counter');
+let turnReady = false;
+
+const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function normalizeBook(book) {
+  const pages = [];
+  const chapterStart = [];
+
+  book.pages.forEach((page) => {
+    if (page.kind === 'chapter') {
+      const nextPageNumber = pages.length + 1;
+      if (nextPageNumber % 2 === 0) {
+        pages.push({ kind: 'blank' });
+      }
+      chapterStart.push(pages.length);
+    }
+    pages.push(page);
+  });
+
+  return { ...book, pages, chapterStart };
+}
+
+const VIEW = normalizeBook(BOOK);
+const clampPage = (n) => Math.max(1, Math.min(Number(n) || 1, VIEW.pages.length));
+
+function itemHtml(item) {
+  if (item.type === 'image') return `<img class="visual" src="${esc(item.src)}" alt="">`;
+  if (item.type === 'quote') return `<div class="quote"><p>${esc(item.text)}</p></div>`;
+  if (item.type === 'callout') return `<div class="callout"><p>${esc(item.text)}</p></div>`;
+  if (item.type === 'subhead') return `<h2>${esc(item.text)}</h2>`;
+  if (item.type === 'toc') return '';
+  const cls = item.text && item.text.length < 36 ? ' class="beat"' : '';
+  return `<p${cls}>${esc(item.text)}</p>`;
+}
+
+function pageHtml(page) {
+  if (page.kind === 'blank') {
+    return '<div class="page-scroll"></div>';
+  }
+  if (page.kind === 'cover') {
+    return `<div class="page-scroll"><img class="cover-art" src="${esc(page.cover)}" alt=""><div class="cover-mark"><div class="author">تأليف: ${esc(page.author)}</div></div></div>`;
+  }
+  if (page.kind === 'toc') {
+    const links = VIEW.chapterStart.map((idx, i) => `<button class="toc-item" type="button" data-page="${idx + 1}">${esc(VIEW.pages[idx].title)}</button>`).join('');
+    return `<div class="page-scroll"><div class="kicker">تنقل سريع</div><h1>${esc(page.title)}</h1><div class="toc-list">${links}</div></div>`;
+  }
+  if (page.kind === 'intro') {
+    return `<div class="page-scroll"><div class="kicker">تأليف: ${esc(page.author)}</div><h1>${esc(page.title)}</h1><div class="callout"><p>${esc(page.items[0].text)}</p></div>${page.items.slice(1).map(itemHtml).join('')}<p class="beat">— ${esc(page.author)}</p></div>`;
+  }
+  if (page.kind === 'chapter') {
+    return `<div class="page-scroll">${page.items.map(itemHtml).join('')}<div class="chapter-no">الفصل ${String(page.chapter).padStart(2,'0')}</div><h1>${esc(page.title)}</h1></div>`;
+  }
+  return `<div class="page-scroll"><div class="kicker">${esc(page.title)}</div>${page.items.map(itemHtml).join('')}</div>`;
+}
+
+function buildBookPages() {
+  flipbook.innerHTML = VIEW.pages.map((page, i) => {
+    const hard = page.kind === 'cover' ? ' hard cover-page' : '';
+    const blank = page.kind === 'blank' ? ' blank-page' : '';
+    return `<div class="book-page${hard}${blank}" data-index="${i}">${pageHtml(page)}</div>`;
+  }).join('');
+}
+
+function dimensions() {
+  const mobile = window.matchMedia('(max-width: 759px)').matches;
+  const shellW = document.querySelector('.shell').clientWidth || window.innerWidth;
+  const availableW = Math.max(300, mobile ? shellW - 24 : window.innerWidth - 330);
+  const availableH = Math.max(460, window.innerHeight - 148);
+  const pageW = mobile ? Math.min(360, availableW) : Math.min(520, Math.floor(availableW / 2));
+  const height = Math.min(mobile ? 680 : 760, availableH);
+  return { display: mobile ? 'single' : 'double', width: mobile ? pageW : pageW * 2, height };
+}
+
+function updateMeter(page) {
+  const p = clampPage(page || getCurrentPage());
+  progress.style.width = `${(p / VIEW.pages.length) * 100}%`;
+  counter.textContent = `صفحة ${p} من ${VIEW.pages.length}`;
+  localStorage.setItem(STORE_KEY, String(p));
+  document.querySelectorAll('.toc-item').forEach(btn => {
+    const start = Number(btn.dataset.page);
+    btn.classList.toggle('active', p >= start);
+  });
+}
+
+function getCurrentPage() {
+  try {
+    if (turnReady && window.jQuery && $.fn.turn) return $('#flipbook').turn('page');
+  } catch (_) {}
+  return clampPage(localStorage.getItem(STORE_KEY));
+}
+
+function initToc() {
+  document.getElementById('tocList').innerHTML = VIEW.chapterStart.map((idx) =>
+    `<button class="toc-item" type="button" data-page="${idx + 1}">${esc(VIEW.pages[idx].title)}</button>`
+  ).join('');
+  document.addEventListener('click', (event) => {
+    const target = event.target.closest('[data-page]');
+    if (!target) return;
+    goToPage(Number(target.dataset.page));
+  });
+}
+
+function openToc(open) {
+  tocPanel.classList.toggle('open', open);
+  drawerShade.classList.toggle('open', open);
+}
+
+function goToPage(page) {
+  const p = clampPage(page);
+  if (turnReady && window.jQuery && $.fn.turn) {
+    $('#flipbook').turn('page', p);
+  } else {
+    document.querySelector(`[data-index="${p - 1}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  updateMeter(p);
+  openToc(false);
+}
+
+function nextPage() {
+  if (turnReady && window.jQuery && $.fn.turn) {
+    $('#flipbook').turn('next');
+    setTimeout(() => updateMeter(getCurrentPage()), 950);
+  } else {
+    goToPage(clampPage(getCurrentPage() + 1));
+  }
+}
+
+function prevPage() {
+  if (turnReady && window.jQuery && $.fn.turn) {
+    $('#flipbook').turn('previous');
+    setTimeout(() => updateMeter(getCurrentPage()), 950);
+  } else {
+    goToPage(clampPage(getCurrentPage() - 1));
+  }
+}
+
+function initTurn() {
+  buildBookPages();
+  initToc();
+
+  if (!window.jQuery || !$.fn.turn) {
+    document.body.classList.add('fallback');
+    updateMeter(clampPage(localStorage.getItem(STORE_KEY)));
+    return;
+  }
+
+  const d = dimensions();
+  const start = clampPage(localStorage.getItem(STORE_KEY));
+  $('#flipbook').turn({
+    width: d.width,
+    height: d.height,
+    display: d.display,
+    direction: 'ltr',
+    autoCenter: true,
+    gradients: true,
+    acceleration: true,
+    elevation: 88,
+    duration: 900,
+    page: start,
+    when: {
+      turned: function(_, page) { updateMeter(page); },
+      turning: function(_, page) { updateMeter(page); }
+    }
+  });
+  turnReady = true;
+  updateMeter(start);
+}
+
+function resizeTurn() {
+  if (!turnReady || !window.jQuery || !$.fn.turn) return;
+  const d = dimensions();
+  $('#flipbook').turn('display', d.display);
+  $('#flipbook').turn('size', d.width, d.height);
+  $('#flipbook').turn('center');
+  updateMeter(getCurrentPage());
+}
+
+document.getElementById('tocBtn').onclick = () => openToc(true);
+drawerShade.onclick = () => openToc(false);
+document.getElementById('nextBtn').onclick = nextPage;
+document.getElementById('prevBtn').onclick = prevPage;
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowRight') nextPage();
+  if (event.key === 'ArrowLeft') prevPage();
+});
+window.addEventListener('resize', () => {
+  clearTimeout(window.__resizeBook);
+  window.__resizeBook = setTimeout(resizeTurn, 160);
+});
+window.addEventListener('load', initTurn);
+</script>
+</body>
+</html>
